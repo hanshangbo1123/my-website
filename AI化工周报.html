@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI+化工信息周报 | 2026.03.23-03.29</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f5f0;
+    --surface: #ffffff;
+    --text: #1a1a1a;
+    --text-secondary: #5a5a5a;
+    --accent: #1a56db;
+    --accent-light: #e8eefb;
+    --border: #e2e0d8;
+    --tag-policy: #dc6b2f;
+    --tag-policy-bg: #fef3ec;
+    --tag-edu: #0e8a6d;
+    --tag-edu-bg: #edf8f4;
+    --tag-enterprise: #2563eb;
+    --tag-enterprise-bg: #eff4ff;
+    --tag-vendor: #7c3aed;
+    --tag-vendor-bg: #f3effe;
+    --tag-training: #b45309;
+    --tag-training-bg: #fefaed;
+    --tag-archive: #6b7280;
+    --tag-archive-bg: #f3f4f6;
+    --shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-hover: 0 4px 12px rgba(0,0,0,0.08);
+    --radius: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 48px 20px 40px;
+    position: relative;
+  }
+  .header::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--tag-policy), var(--tag-edu), var(--accent));
+    margin: 24px auto 0;
+    border-radius: 2px;
+  }
+  .header h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(1.75rem, 5vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--text);
+  }
+  .header .date-range {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-top: 10px;
+    font-weight: 400;
+  }
+  .header .subtitle {
+    font-size: 0.82rem;
+    color: #999;
+    margin-top: 6px;
+  }
+
+  /* Summary Card */
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 32px;
+    box-shadow: var(--shadow);
+  }
+  .summary-card h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .summary-card h3 {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+    margin: 14px 0 6px;
+  }
+  .summary-card p, .summary-card li {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+  .summary-card ul {
+    padding-left: 1.2em;
+    margin: 4px 0;
+  }
+  .summary-card li { margin-bottom: 4px; }
+
+  /* Section */
+  .section { margin-bottom: 36px; }
+  .section-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 10px 0;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-title .icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .section-title .count {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    margin-left: auto;
+  }
+
+  .s-policy .icon { background: var(--tag-policy-bg); }
+  .s-edu .icon { background: var(--tag-edu-bg); }
+  .s-enterprise .icon { background: var(--tag-enterprise-bg); }
+  .s-vendor .icon { background: var(--tag-vendor-bg); }
+  .s-training .icon { background: var(--tag-training-bg); }
+  .s-archive .icon { background: var(--tag-archive-bg); }
+
+  /* Article Card */
+  .article-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .article-card:hover {
+    box-shadow: var(--shadow-hover);
+    border-color: #ccc;
+  }
+  .article-card .meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .article-card .meta .date {
+    font-size: 0.78rem;
+    color: #999;
+    font-variant-numeric: tabular-nums;
+  }
+  .article-card .meta .keyword {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+  .s-policy .keyword { background: var(--tag-policy-bg); color: var(--tag-policy); }
+  .s-edu .keyword { background: var(--tag-edu-bg); color: var(--tag-edu); }
+  .s-enterprise .keyword { background: var(--tag-enterprise-bg); color: var(--tag-enterprise); }
+  .s-vendor .keyword { background: var(--tag-vendor-bg); color: var(--tag-vendor); }
+  .s-training .keyword { background: var(--tag-training-bg); color: var(--tag-training); }
+  .s-archive .keyword { background: var(--tag-archive-bg); color: var(--tag-archive); }
+
+  .article-card h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.6;
+    margin-bottom: 8px;
+  }
+  .article-card h3 a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .article-card h3 a:hover {
+    color: var(--accent);
+  }
+  .article-card .excerpt {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+  .article-card .link-row {
+    margin-top: 10px;
+  }
+  .article-card .link-row a {
+    font-size: 0.8rem;
+    color: var(--accent);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 500;
+    transition: opacity 0.15s;
+  }
+  .article-card .link-row a:hover {
+    opacity: 0.7;
+  }
+  .article-card .link-row a::after {
+    content: '→';
+    font-size: 0.85rem;
+    transition: transform 0.15s;
+  }
+  .article-card .link-row a:hover::after {
+    transform: translateX(3px);
+  }
+
+  /* Archive special */
+  .archive-note {
+    font-size: 0.82rem;
+    color: #999;
+    font-style: italic;
+    margin-bottom: 4px;
+  }
+
+  /* Stats */
+  .stats-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 32px;
+  }
+  .stats-card h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+  }
+  .stat-item {
+    text-align: center;
+    padding: 14px 8px;
+    background: var(--bg);
+    border-radius: 8px;
+  }
+  .stat-item .num {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .stat-item .label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 24px 0;
+    font-size: 0.78rem;
+    color: #bbb;
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+  }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    .container { padding: 16px 12px 48px; }
+    .header { padding: 32px 12px 28px; }
+    .article-card { padding: 16px 16px; }
+    .summary-card, .stats-card { padding: 20px 18px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>AI+化工信息周报</h1>
+    <div class="date-range">2026年3月23日 — 3月29日</div>
+    <div class="subtitle">本报告由博查搜索 API + Claude Code 自动生成</div>
+  </div>
+
+  <!-- Summary -->
+  <div class="summary-card">
+    <h2>📌 本周要点总结</h2>
+    <h3>政策层面</h3>
+    <p>本周政策动态密集，多地发布"人工智能+"行动方案，其中广州市和泰安市的方案对制造业智能化转型有具体部署。工信部等八部门发布的《"人工智能+制造"专项行动实施意见》在多地转载发布，为化工行业智能化转型提供顶层政策指引。</p>
+    <h3>产业动态</h3>
+    <ul>
+      <li><strong>企业转型加速：</strong>京博石化自主研发AI大模型底座平台、贵州磷化集团建设国家级数字化转型促进中心、中国海油"人工智能+"行动成效显著，多家央企在AI赋能方面取得实质性进展。</li>
+      <li><strong>技术供应商活跃：</strong>中控技术获评"领军企业"、霍尼韦尔发布AI驱动的智预策产品、西门子与北数所达成数据领域战略合作，智能制造服务市场持续升温。</li>
+    </ul>
+    <h3>教育培训</h3>
+    <ul>
+      <li>高校层面，东南大学开设AI赋能的化学化工暑期项目、北理工与华为共建AI实践实验室、榆林学院建设"人工智能+能源化工"产教融合专业群，化工人才培养模式正在加速变革。</li>
+      <li>实训层面，遂昌县投用危化工艺实训设备、宁夏工商职业技术大学采购虚拟教学软件，化工职业教育智能化升级稳步推进。</li>
+    </ul>
+  </div>
+
+  <!-- 一、政策动态 -->
+  <div class="section s-policy">
+    <div class="section-title">
+      <span class="icon">📋</span> 一、政策动态 <span class="count">8 篇</span>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-24</span>
+        <span class="keyword">化工智能制造政策</span>
+      </div>
+      <h3><a href="https://www.shz.gov.cn/govxxgk/006/2026-03-24/044f5ea5-be45-4360-a255-16008f53391f.html" target="_blank" rel="noopener">八部门关于印发《"人工智能+制造"专项行动实施意见》的通知</a></h3>
+      <div class="excerpt">工信部等八部门联合印发《"人工智能+制造"专项行动实施意见》（工信部联科〔2025〕279号），这是国家层面推动AI与制造业深度融合的重要政策文件，于2025年12月25日印发，本周多地政府网站转载发布。该意见将为化工行业智能化转型提供政策指引。</div>
+      <div class="link-row"><a href="https://www.shz.gov.cn/govxxgk/006/2026-03-24/044f5ea5-be45-4360-a255-16008f53391f.html" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-26</span>
+        <span class="keyword">化工智能制造政策</span>
+      </div>
+      <h3><a href="https://www.gz.gov.cn/zwgk/fggw/sfbgtwj/content/mpost_10743475.html" target="_blank" rel="noopener">广州市人民政府办公厅关于印发广州市促进人工智能产业高质量发展实施方案的通知</a></h3>
+      <div class="excerpt">广州市发布促进人工智能产业高质量发展实施方案，提出到2027年实现"六个一"目标：构建鼓励持续创新的AI政策机制、建成一批AI共性技术服务中心、推出一批AI应用攻关和示范、引育一批创新活力AI企业、吸引复合型人才、优化产业生态。鼓励银行等金融机构开发针对数智化转型企业和AI研发企业的专项信贷产品。</div>
+      <div class="link-row"><a href="https://www.gz.gov.cn/zwgk/fggw/sfbgtwj/content/mpost_10743475.html" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-27</span>
+        <span class="keyword">化工智能制造政策</span>
+      </div>
+      <h3><a href="https://www.toutiao.com/article/7621892245263860267/" target="_blank" rel="noopener">泰安市"人工智能+制造"行动方案发布，提出六大任务18项子任务</a></h3>
+      <div class="excerpt">泰安市发布《"人工智能+制造"行动方案》，提出六大主要任务：场景融合深化、企业数智跃升、技术底座筑牢、载体筑强、服务主体培育、发展生态优化。重点聚焦11条产业链打造特色融合场景，推动AI在研发设计、生产制造等全环节深度应用，培育工业大模型和工业高质量数据集。</div>
+      <div class="link-row"><a href="https://www.toutiao.com/article/7621892245263860267/" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-23</span>
+        <span class="keyword">化工智能制造政策</span>
+      </div>
+      <h3><a href="https://www.cnpp.cn/focus/3548998.html" target="_blank" rel="noopener">工信部发布《工业互联网和人工智能融合赋能行动方案》</a></h3>
+      <div class="excerpt">工信部办公厅制定并发布《工业互联网和人工智能融合赋能行动方案》，围绕政策、资金、人才等方面提出工作举措，强化统筹协调，鼓励地方设立专项资金，开展工业互联网工程技术人员、人工智能训练师等新职业培训和评价，为工业互联网和人工智能融合赋能提供保障。</div>
+      <div class="link-row"><a href="https://www.cnpp.cn/focus/3548998.html" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-24</span>
+        <span class="keyword">化工智能制造政策</span>
+      </div>
+      <h3><a href="http://www.lvliang.gov.cn/llxxgk/zfxxgk/xxgkml/gbmwj/scgzx/fdzdgknr_55662/zcwjjjd_55666/202603/t20260324_2023249.html" target="_blank" rel="noopener">吕梁市转发《山西省推进"人工智能+"高质量发展行动方案》</a></h3>
+      <div class="excerpt">山西省能源局印发《推进"人工智能+"高质量发展行动方案》，吕梁市能源局于3月24日转发通知。该方案将为能源化工大省山西的智能化转型提供政策支持。</div>
+      <div class="link-row"><a href="http://www.lvliang.gov.cn/llxxgk/zfxxgk/xxgkml/gbmwj/scgzx/fdzdgknr_55662/zcwjjjd_55666/202603/t20260324_2023249.html" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-25</span>
+        <span class="keyword">化工智能制造政策</span>
+      </div>
+      <h3><a href="https://hlcoop.hlj.gov.cn/zwgk/gk-51218.html" target="_blank" rel="noopener">【文字解读】《黑龙江省深入实施"人工智能+"行动的实施方案》政策解读</a></h3>
+      <div class="excerpt">黑龙江省印发《深入实施"人工智能+"行动的实施方案》，明确到2027年和2030年算力规模、AI创新平台、行业数据集、典型应用场景等发展目标。方案提出实施"人工智能+"农业、制造、能源等15项重点行动，其中能源行动将惠及石化化工产业。</div>
+      <div class="link-row"><a href="https://hlcoop.hlj.gov.cn/zwgk/gk-51218.html" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-27</span>
+        <span class="keyword">化工智能制造政策</span>
+      </div>
+      <h3><a href="http://fgw.guilin.gov.cn/zfxxgk/zdgkwj/tzgg/t27409640.shtml" target="_blank" rel="noopener">桂林市公开征求《深入实施"人工智能+"三年行动方案(2026-2028年)》意见</a></h3>
+      <div class="excerpt">桂林市发改委组织起草《桂林市深入实施"人工智能+"三年行动方案(2026-2028年)(征求意见稿)》，现向社会公开征求意见，时间为2026年3月27日至4月15日。该方案将推动桂林市化工等传统产业的智能化升级。</div>
+      <div class="link-row"><a href="http://fgw.guilin.gov.cn/zfxxgk/zdgkwj/tzgg/t27409640.shtml" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-27</span>
+        <span class="keyword">化工智能制造政策</span>
+      </div>
+      <h3><a href="http://csgy.changsha.gov.cn/XXGK/fdzdgk/lzyj/zcfg_bmwj/202603/t20260327_12347007.htm" target="_blank" rel="noopener">工信部等四部门印发《节能装备高质量发展实施方案(2026-2028年)》</a></h3>
+      <div class="excerpt">工信部、国家发改委、国务院国资委、国家能源局联合印发《节能装备高质量发展实施方案(2026-2028年)》（工信部联节〔2026〕44号），于2026年2月13日印发。该方案将推动化工等高耗能行业的节能装备升级改造。</div>
+      <div class="link-row"><a href="http://csgy.changsha.gov.cn/XXGK/fdzdgk/lzyj/zcfg_bmwj/202603/t20260327_12347007.htm" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+  </div>
+
+  <!-- 二、高校科研与教学 -->
+  <div class="section s-edu">
+    <div class="section-title">
+      <span class="icon">🎓</span> 二、高校科研与教学 <span class="count">6 篇</span>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-26</span>
+        <span class="keyword">化工+AI微专业</span>
+      </div>
+      <h3><a href="https://chem.seu.edu.cn/2026/0326/c34253a559649/page.htm" target="_blank" rel="noopener">关于开展2026年暑期东南大学-剑桥大学化学化工方向交流项目报名工作的通知</a></h3>
+      <div class="excerpt">东南大学化学化工学院发布暑期交流项目，课程以"人工智能赋能的化学与工程系统创新"为核心主线，围绕AI基础方法、数据驱动决策模型构建统一方法框架。学生将在AI理论支持下完成从问题识别、模型构建到解决方案设计的完整研究路径训练，强化跨学科思维与系统级整合能力。该项目已获得英国学术委员会(BAC)认证。</div>
+      <div class="link-row"><a href="https://chem.seu.edu.cn/2026/0326/c34253a559649/page.htm" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-24</span>
+        <span class="keyword">化工+AI科研</span>
+      </div>
+      <h3><a href="https://c.m.163.com/news/a/KOQLERPP0516AO7G.html" target="_blank" rel="noopener">AI出现后，大学专业的护城河越来越浅了——北理工与华为联合发布全球首个"人工智能实践实验室"</a></h3>
+      <div class="excerpt">北京理工大学与华为联合发布全球首个"人工智能实践实验室(AIPL)"，这是"理论—实践—应用创新"一站式人工智能实验室理念在高校的完整落地，已开始赋能和变革化学化工、法学、经管、教育等学科和专业。大一新生已经开始基于国产大模型和人工智能实验室进行实操学习。</div>
+      <div class="link-row"><a href="https://c.m.163.com/news/a/KOQLERPP0516AO7G.html" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-24</span>
+        <span class="keyword">产教融合</span>
+      </div>
+      <h3><a href="https://www.yulinu.edu.cn/info/1010/18027.htm" target="_blank" rel="noopener">榆林学院6个专业群入选陕西省首批产教融合特色专业群建设名单</a></h3>
+      <div class="excerpt">陕西省教育厅发布首批产教融合特色专业群名单，榆林学院牵头申报的"人工智能+能源化工"产教融合专业群成功入选。该专业群面向能源化工产业的智能化转型升级，整合延安大学、鄂尔多斯应用技术学院等高校资源，联合榆林数谷超级计算技术服务中心等龙头企业，培育兼具能源化工专业基础与人工智能技术应用能力的复合型人才。</div>
+      <div class="link-row"><a href="https://www.yulinu.edu.cn/info/1010/18027.htm" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-26</span>
+        <span class="keyword">产教融合</span>
+      </div>
+      <h3><a href="https://zz.rednet.cn/content/646047/60/15796805.html" target="_blank" rel="noopener">湖南化工职院参加中国化工教育协会工作委员会负责人工作会议</a></h3>
+      <div class="excerpt">中国化工教育协会工作委员会负责人工作会议在北京举行，湖南化工职业技术学院党委书记陈超代表职业教育共同体建设工作委员会进行汇报。该工作委员会于2025年5月成立，学校是主任委员单位。会议总结了2025年工作成效，谋划了2026年发展蓝图，推动化工职业教育的产教融合深入发展。</div>
+      <div class="link-row"><a href="https://zz.rednet.cn/content/646047/60/15796805.html" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-24</span>
+        <span class="keyword">化工+AI科研</span>
+      </div>
+      <h3><a href="https://m.gmw.cn/2026-03/24/content_1304389243.htm" target="_blank" rel="noopener">"化妆品"课热度极高！北京理工大学《化妆品中的化学》通识课火爆</a></h3>
+      <div class="excerpt">北京理工大学化学与化工学院开设的通识课《化妆品中的化学》走红，课程共32学时，其中26学时聚焦理论教学，6学时落地实验操作。学生可亲手制作口红、面膜等化妆品，课程将科学原理与生活实践深度融合，构建了"理论奠基—实践验证—生活应用"的完整教学体系。该课程引发广泛关注，"抢课秒空"成为常态。</div>
+      <div class="link-row"><a href="https://m.gmw.cn/2026-03/24/content_1304389243.htm" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-23</span>
+        <span class="keyword">产教融合</span>
+      </div>
+      <h3><a href="https://news.qq.com/rain/a/20260327A055AE00" target="_blank" rel="noopener">吉林工业职业技术学院以专业融合创新赋能区域化工产业数字化升级</a></h3>
+      <div class="excerpt">吉林工业职业技术学院打破专业壁垒，推动机械与化工专业深度融合，重构"跨域融合，智改数转"专业模块化课程体系。在应用化工技术专业增设《化工装备智能改造与运维》《系统集成》《化工自动化仪表》等智能化课程，让机械专业学生懂化工工艺、化工专业学生通机械操作，精准服务区域化工产业数字化升级需求。</div>
+      <div class="link-row"><a href="https://news.qq.com/rain/a/20260327A055AE00" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+  </div>
+
+  <!-- 三、化工企业智能制造进展 -->
+  <div class="section s-enterprise">
+    <div class="section-title">
+      <span class="icon">🏭</span> 三、化工企业智能制造进展 <span class="count">6 篇</span>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-27</span>
+        <span class="keyword">智能制造</span>
+      </div>
+      <h3><a href="http://sd.news.cn/20260327/82b983471db240fa9a37ccfd35b7ecb5/c.html" target="_blank" rel="noopener">京博以数智化转型锻造高质量发展新引擎</a></h3>
+      <div class="excerpt">京博石化自主研发"智心"生成式人工智能大模型底座平台，围绕智能问答、业务辅助等类别孵化近60项创新应用，推动跨业务、跨系统的数据互联互通，实现数字化经营效率30%的提升。公司全厂自控率高达99.83%，单次黑屏运行时长达200小时，设备综合运行效率提升15%以上。搭载5G与AI技术的挂轨智能巡检机器人已投入应用。</div>
+      <div class="link-row"><a href="http://sd.news.cn/20260327/82b983471db240fa9a37ccfd35b7ecb5/c.html" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-23</span>
+        <span class="keyword">智能制造</span>
+      </div>
+      <h3><a href="https://dsj.guizhou.gov.cn/xwzx/snyw/202603/t20260323_89899080.html" target="_blank" rel="noopener">贵州磷化集团：智能化转型冲刺千亿</a></h3>
+      <div class="excerpt">贵州磷化集团挂牌贵州首个国家级"磷化工制造业数字化转型促进中心"，建设运营数据中台实现采、销、储、运全链条数据动态展示。在瓮安基地黄磷装置控制室，通过智能化改造实现电价高峰智能避让，每度电成本降低1分钱，年增效上千万元。机器狗和履带式机器人已替代员工进入特定工艺现场，"磷智商"AI助手准确率达98%以上。</div>
+      <div class="link-row"><a href="https://dsj.guizhou.gov.cn/xwzx/snyw/202603/t20260323_89899080.html" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-26</span>
+        <span class="keyword">智能制造</span>
+      </div>
+      <h3><a href="https://www.donews.com/news/detail/1/6485101.html" target="_blank" rel="noopener">中国海油2025年净利润1220.82亿元，深入实施"人工智能+"行动</a></h3>
+      <div class="excerpt">中国海油发布2025年年度业绩，公司深入实施"人工智能+"行动，智能应用油气勘探开发、安全生产及研究等关键场景提效超30%，海上平台无人化率稳步提升。"深海一号"智慧气田入选中国首批领航级智能工厂培育名单。公司规模化应用先进地球物理技术，优智钻完井示范项目提速26%。</div>
+      <div class="link-row"><a href="https://www.donews.com/news/detail/1/6485101.html" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-24</span>
+        <span class="keyword">数字化转型</span>
+      </div>
+      <h3><a href="https://news.qq.com/rain/a/20260325A02GZA00" target="_blank" rel="noopener">专家：AI正重构油气田建设底层逻辑，智能油田迈进"3.0时代"</a></h3>
+      <div class="excerpt">中国工程院院士李阳在中原油田举行的油气勘探开发工程技术交流会上表示，智能油田建设已迈进"3.0时代"，AI正重构油田底层逻辑。以中原油田为例，"十四五"期间研究效率、运行效率提升30%，异常处置时间缩短70%。AI已深度介入勘探开发全过程，从"数字化赋能"转向"AI驱动重构"。</div>
+      <div class="link-row"><a href="https://news.qq.com/rain/a/20260325A02GZA00" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-23</span>
+        <span class="keyword">数字化转型</span>
+      </div>
+      <h3><a href="http://www.ccin.com.cn/detail/735ac3e997da28b9cb2e5ac3fe64b20b/news" target="_blank" rel="noopener">专访全国政协委员、工信部原副部长王江平："十五五"石化行业数智化落笔何处？</a></h3>
+      <div class="excerpt">工信部原副部长王江平接受专访指出，领先的智能工厂能平均缩短研发周期28.4%，提升生产效率22.3%。石化行业"十四五"打下坚实数字化基础，"十五五"应从"数字化"向"数智化"演进，将AI融入工业控制系统，赋予产业更高级的智能和全新形态，推动生产模式和组织构架深刻变革。</div>
+      <div class="link-row"><a href="http://www.ccin.com.cn/detail/735ac3e997da28b9cb2e5ac3fe64b20b/news" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-23</span>
+        <span class="keyword">智能制造</span>
+      </div>
+      <h3><a href="http://www.ccin.com.cn/detail/1089fc1bfb60c1970652c6af03acaa77/news" target="_blank" rel="noopener">河北省力促企业数智转型，聚焦化工等重点行业打造工业大模型</a></h3>
+      <div class="excerpt">河北省工信厅召开新闻发布会表示，2026年河北将聚焦化工等重点行业，以人工智能规模化应用为牵引，推进数智化转型。实施"百模赋百景"专项行动，在钢铁、化工、医药等重点行业推动大模型深度应用；持续开展省级行业产业大脑"揭榜挂帅"，在园区、重点产业集群建设产业大脑。</div>
+      <div class="link-row"><a href="http://www.ccin.com.cn/detail/1089fc1bfb60c1970652c6af03acaa77/news" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+  </div>
+
+  <!-- 四、智能制造服务厂商动态 -->
+  <div class="section s-vendor">
+    <div class="section-title">
+      <span class="icon">⚙️</span> 四、智能制造服务厂商动态 <span class="count">5 篇</span>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-26</span>
+        <span class="keyword">中控技术</span>
+      </div>
+      <h3><a href="https://mtz.china.com/touzi/2026/0326/224011.html" target="_blank" rel="noopener">中国化学工程七化建设计管理部赴中控技术开展技术交流</a></h3>
+      <div class="excerpt">3月24日，中国化学工程七化建设计管理部赴浙江杭州与中控技术股份有限公司开展控制系统技术交流。中控技术重点讲解了企业核心产品、最新研发成果及实际应用情况，包括supOS工厂操作系统、时间序列大模型TPT、超图大模型HGT、通用控制系统UCS等技术，双方将聚焦中东等海外重点市场携手开拓工业项目。</div>
+      <div class="link-row"><a href="https://mtz.china.com/touzi/2026/0326/224011.html" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-24</span>
+        <span class="keyword">中控技术</span>
+      </div>
+      <h3><a href="https://www.gkong.com/news/125349.html" target="_blank" rel="noopener">中控技术获评杭州高新区(滨江)"领军企业"</a></h3>
+      <div class="excerpt">在杭州高新区(滨江)高质量创新发展大会上，中控技术获评高质量发展"领军企业"。作为工业AI领域的标杆企业，中控技术在工业人工智能领域具有硬核技术实力和丰富的规模化产业化落地成果。公司将继续紧扣国家"人工智能+制造"战略布局，以工业AI为核心引擎深化流程工业智能化关键技术攻关。</div>
+      <div class="link-row"><a href="https://www.gkong.com/news/125349.html" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-26</span>
+        <span class="keyword">霍尼韦尔</span>
+      </div>
+      <h3><a href="https://www.gkong.com/news/125383.html" target="_blank" rel="noopener">霍尼韦尔AI驱动的智预策成功完成试点，实现商业化发布</a></h3>
+      <div class="excerpt">霍尼韦尔宣布Experion®️智预策(Experion®️ Operations Assistant)正式商业化发布。这款基于AI的解决方案融合AI技术与工业知识，挖掘历史数据价值，提供实时运行洞察，帮助运行人员预测并有效应对可能引发不安全操作或生产损失的关键场景。试点数据显示，该方案平均可在报警事件发生前5-10分钟发出预测预警，雪佛龙、道达尔能源已率先完成试点应用。</div>
+      <div class="link-row"><a href="https://www.gkong.com/news/125383.html" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-24</span>
+        <span class="keyword">化工大模型</span>
+      </div>
+      <h3><a href="https://c.m.163.com/news/a/KOPMLIHP0512B07B.html" target="_blank" rel="noopener">云鼎科技：云鼎伏羲化工大模型正处于业务落地阶段</a></h3>
+      <div class="excerpt">云鼎科技表示，云鼎伏羲化工大模型深度融合化工机理、行业经验与AI能力，当前正处于业务落地阶段。核心能力体现在优化生产工艺参数、强化企业本质安全两个方面，能够稳定产品质量、降低成本消耗。通过人员作业规范监测、工况预警与设备诊断，推动生产从"人防"转向"智防"，为化工行业提供从感知到决策的全栈智能服务。</div>
+      <div class="link-row"><a href="https://c.m.163.com/news/a/KOPMLIHP0512B07B.html" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-27</span>
+        <span class="keyword">西门子</span>
+      </div>
+      <h3><a href="https://www.gkong.com/news/125396.html" target="_blank" rel="noopener">西门子与北京国际大数据交易所达成战略合作</a></h3>
+      <div class="excerpt">3月27日，西门子与北数所正式签署战略合作框架协议，双方将携手在工业数据领域展开深度合作。合作内容包括工业可信数据空间建设、工业数据资产化服务探索、工业数字化与数据应用创新等，共同打造工业数据联合体，实现高质量、标准化、可流通的行业数据集，推动工业数据要素价值释放。</div>
+      <div class="link-row"><a href="https://www.gkong.com/news/125396.html" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+  </div>
+
+  <!-- 五、化工教学服务厂商动态 -->
+  <div class="section s-training">
+    <div class="section-title">
+      <span class="icon">🔬</span> 五、化工教学服务厂商动态 <span class="count">4 篇</span>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-28</span>
+        <span class="keyword">虚拟仿真</span>
+      </div>
+      <h3><a href="https://ningxia.jianyu360.cn/jybx/20260328_26032742458040.html" target="_blank" rel="noopener">宁夏工商职业技术大学应用化工专业群精细化工技术专业虚拟教学软件建设项目中标公告</a></h3>
+      <div class="excerpt">宁夏工商职业技术大学应用化工专业群精细化工技术专业虚拟教学软件建设项目完成招标，中标单位为山东图灵锶软件有限公司。项目采购虚拟教学软件用于精细化工技术专业教学，参与竞标的企业还包括东方仿真科技(北京)有限公司、苏州创客百川电子材料有限公司等化工教学服务商。</div>
+      <div class="link-row"><a href="https://ningxia.jianyu360.cn/jybx/20260328_26032742458040.html" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-26</span>
+        <span class="keyword">智能化实训</span>
+      </div>
+      <h3><a href="http://scnews.zjol.com.cn/scnews/system/2026/03/26/035180476.shtml" target="_blank" rel="noopener">遂昌县首套危化工艺实训设备投用，打造产业人才"孵化器"</a></h3>
+      <div class="excerpt">遂昌县公共实训基地首套面向新能源新材料产业的危险化学工艺实训设备完成安装调试并投入使用。该装置集成了氢化、氧化、氯化、烷基化等典型危险化学工艺，采用电信号模拟设计，配备先进的分布式控制系统(DCS)。受训人员可真实体验化工生产过程中温度、压力、流量等关键参数的控制调节及异常工况应急处置。</div>
+      <div class="link-row"><a href="http://scnews.zjol.com.cn/scnews/system/2026/03/26/035180476.shtml" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-23</span>
+        <span class="keyword">产教融合</span>
+      </div>
+      <h3><a href="http://www.ccin.com.cn/detail/5f90718a1a6cd6fb46dec32a9ea10c59/news" target="_blank" rel="noopener">华昌化工牵头成立扬子江化工行业产教融合共同体</a></h3>
+      <div class="excerpt">由华昌化工牵头成立的扬子江化工行业产教融合共同体在张家港中等专业学校启动。共同体由江苏华昌化工股份有限公司、青岛科技大学、张家港中等专业学校联合牵头发起，23家本地化工企业共同参与，开展组织开发教学资源、联合人才培养、构建产教供需对接、协同技术攻关等工作。</div>
+      <div class="link-row"><a href="http://www.ccin.com.cn/detail/5f90718a1a6cd6fb46dec32a9ea10c59/news" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">2026-03-27</span>
+        <span class="keyword">校企协同</span>
+      </div>
+      <h3><a href="https://news.qq.com/rain/a/20260327A07IJ600" target="_blank" rel="noopener">兰州石化企业开放日搭产教桥，推动校企协同知行合一</a></h3>
+      <div class="excerpt">兰州石化公司举办"校企协同·知行合一"企业开放日活动，兰州石化职业技术大学师生走进厂区，零距离观摩现代化工企业安全生产、环保治理与绿色低碳实践。活动涵盖石油精神教育基地、炼油区中央控制室、公用工程一部化工污水处理装置三大核心点位，展示企业数字化、智能化、绿色化发展成效。</div>
+      <div class="link-row"><a href="https://news.qq.com/rain/a/20260327A07IJ600" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+  </div>
+
+  <!-- 附录 -->
+  <div class="section s-archive">
+    <div class="section-title">
+      <span class="icon">📂</span> 附录：本周转载的历史文章 <span class="count">5 篇</span>
+    </div>
+    <p style="font-size:0.83rem;color:#999;margin-bottom:14px;">以下文章本周出现在搜索结果中，但经核实为旧闻转载，仅供参考。</p>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">原发 2025-12-25 ｜ 转载 2026-03-24</span>
+        <span class="keyword">旧闻转载</span>
+      </div>
+      <h3><a href="https://www.shz.gov.cn/govxxgk/006/2026-03-24/044f5ea5-be45-4360-a255-16008f53391f.html" target="_blank" rel="noopener">八部门关于印发《"人工智能+制造"专项行动实施意见》的通知</a></h3>
+      <div class="excerpt">该文件文号为工信部联科〔2025〕279号，实际发布日期为2025年12月25日，本周被石河子市政府等多地网站转载发布。</div>
+      <div class="link-row"><a href="https://www.shz.gov.cn/govxxgk/006/2026-03-24/044f5ea5-be45-4360-a255-16008f53391f.html" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">原发 2024-07-16 ｜ 转载 2026-03-23</span>
+        <span class="keyword">旧闻转载</span>
+      </div>
+      <h3><a href="http://www.ccin.com.cn/detail/a5861f6e0064a77dd0f4bd839049cf7f/news" target="_blank" rel="noopener">2024年智慧化工园区适用技术目录发布</a></h3>
+      <div class="excerpt">该文章来源于中国化工报2024年7月16日报道，本周被中化新网转载。内容涉及2024(第五届)中国智慧化工园区建设发展大会上发布的30项智慧化工园区适用技术。</div>
+      <div class="link-row"><a href="http://www.ccin.com.cn/detail/a5861f6e0064a77dd0f4bd839049cf7f/news" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">原发 2024-06-12 ｜ 转载 2026-03-23</span>
+        <span class="keyword">旧闻转载</span>
+      </div>
+      <h3><a href="http://www.ccin.com.cn/detail/9fd066615848e25bb81a790cc514afdc/news" target="_blank" rel="noopener">首届化工行业"人工智能+"应用创新大赛启动</a></h3>
+      <div class="excerpt">该文章来源于中国化工报2024年6月12日报道，本周被中化新网转载。大赛由中国石油和化学工业联合会主办，华为技术有限公司、中国科学院大连化学物理研究所等承办。</div>
+      <div class="link-row"><a href="http://www.ccin.com.cn/detail/9fd066615848e25bb81a790cc514afdc/news" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">原发 2025-07-18 ｜ 转载 2026-03-23</span>
+        <span class="keyword">旧闻转载</span>
+      </div>
+      <h3><a href="http://www.ccin.com.cn/detail/0378653afced8e76c2fbcda8e5e8c4ca/news" target="_blank" rel="noopener">论道智能世界——华为智慧化工高峰论坛召开</a></h3>
+      <div class="excerpt">该文章报道的是2025年7月15日在第12届世界化学工程大会期间举办的华为智慧化工高峰论坛，本周被中化新网转载。</div>
+      <div class="link-row"><a href="http://www.ccin.com.cn/detail/0378653afced8e76c2fbcda8e5e8c4ca/news" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+
+    <div class="article-card">
+      <div class="meta">
+        <span class="date">原发 2025-05-23 ｜ 转载 2026-03-23</span>
+        <span class="keyword">旧闻转载</span>
+      </div>
+      <h3><a href="http://www.ccin.com.cn/detail/4d4281f0ab800aa447184e2f65f2b20a/news" target="_blank" rel="noopener">探秘未来课堂——北京化工大学数字化教学未来中心见闻</a></h3>
+      <div class="excerpt">该文章来源于中国化工报2025年5月23日报道，介绍北京化工大学数字化智能教学未来中心的VR技术应用，本周被中化新网转载。</div>
+      <div class="link-row"><a href="http://www.ccin.com.cn/detail/4d4281f0ab800aa447184e2f65f2b20a/news" target="_blank" rel="noopener">查看原文</a></div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-card">
+    <h2>📊 统计信息</h2>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="num">18</div>
+        <div class="label">搜索次数</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">~360</div>
+        <div class="label">原始结果</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">~180</div>
+        <div class="label">去重后</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">33</div>
+        <div class="label">有效文章</div>
+      </div>
+    </div>
+    <div style="margin-top:16px;font-size:0.82rem;color:var(--text-secondary);line-height:1.9;">
+      <strong>分类明细：</strong>政策动态 8 篇 ｜ 高校科研与教学 6 篇 ｜ 化工企业智能制造进展 6 篇 ｜ 智能制造服务厂商动态 5 篇 ｜ 化工教学服务厂商动态 4 篇 ｜ 旧闻转载 5 篇
+    </div>
+    <div style="margin-top:10px;font-size:0.78rem;color:#aaa;line-height:1.8;">
+      <strong>实际搜索关键词：</strong>化工智能制造政策 国务院 工信部、智慧化工园区政策 2025、化工人工智能 政策文件 行动方案、化工+AI微专业 高校、化工人工智能 科研成果 论文、化工大数据课程 产教融合、中石化 智能制造 数字化转型、中石油 智能制造 AI、万华化学 智能工厂 数字化、恒力石化 荣盛石化 智能化、中控技术 化工智能制造、AspenTech 艾斯本 化工、百子尖 化工教学 仿真、北京欧倍尔 化工仿真 虚拟仿真、化工实训 智能化 虚拟仿真、施耐德电气 化工 数字化、霍尼韦尔 化工 智能制造、西门子 化工 数字化
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    报告生成时间：2026年3月29日 ｜ 本报告由博查搜索 API + Claude Code 自动生成
+  </div>
+
+</div>
+
+</body>
+</html>
